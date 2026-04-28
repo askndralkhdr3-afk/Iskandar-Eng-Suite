@@ -1,12 +1,88 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إسكندر-جناح الهندسة | الموقع الرسمي</title>
+    
+    <meta name="google-site-verification" content="-I5MfErXW-143glm6uYMWj9ciQ1PcEnSbgsKHuII1h0" />
+    
+    <meta name="description" content="Iskandar Hub - Professional Engineering Solutions, Tools, and Knowledge for engineers and students.">
+    <meta name="keywords" content="Engineering, Iskandar Hub, Civil Engineering, Technical Tools, Engineering Apps, هندسة، منصة إسكندر، أدوات هندسية">
+    <meta name="author" content="Iskandar">
+    <title>Iskandar Hub | Professional Engineering Gateway</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    
+    <style>
+        :root { --bg: #f4f7f6; --text: #333; --card-bg: #fff; --main: #2c3e50; --accent: #3498db; }
+        .dark-mode { --bg: #1a1a1a; --text: #f4f4f4; --card-bg: #2d2d2d; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: var(--bg); color: var(--text); transition: 0.4s; scroll-behavior: smooth; }
+        nav { background: var(--main); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .btns button { cursor: pointer; padding: 8px 15px; border: none; border-radius: 6px; margin-left: 8px; transition: 0.3s; font-weight: bold; }
+        header { text-align: center; padding: 4rem 1rem; background: linear-gradient(135deg, var(--main), var(--accent)); color: white; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 3rem; max-width: 1100px; margin: auto; }
+        .card { background: var(--card-bg); padding: 2.5rem; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.08); text-align: center; border-bottom: 5px solid var(--accent); transition: 0.4s; }
+        .card:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .card a { display: inline-block; margin-top: 20px; padding: 12px 30px; background: var(--accent); color: white; text-decoration: none; border-radius: 10px; font-weight: bold; }
+        footer { text-align: center; padding: 2rem; border-top: 1px solid #ccc; margin-top: 4rem; opacity: 0.7; }
+    </style>
 </head>
 <body>
-    <h1>أهلاً بكم في موقع إسكندر للهندسة المدنية</h1>
-    <p>هذا الموقع قيد الإنشاء وسيكون مرجعاً هندسياً يمنياً يقدم أدوات لحساب تكاليف المشاريع بكل دقة.</p>
+
+    <nav>
+        <div class="logo">ISKANDAR HUB</div>
+        <div class="btns">
+            <button onclick="toggleDarkMode()">🌓</button>
+            <button onclick="setLang('en')">EN</button>
+            <button onclick="setLang('ar')">AR</button>
+        </div>
+    </nav>
+
+    <header>
+        <h1 data-i18n="title">Iskandar Hub</h1>
+        <p data-i18n="desc">Your Digital Gateway for Engineering & Technical Solutions.</p>
+    </header>
+
+    <section class="grid">
+        <div class="card"><h3>🚀</h3><h3 data-i18n="apps_title">Apps</h3><p data-i18n="apps_desc">Professional engineering tools.</p><a href="apps/IskandarCalc/index.html" data-i18n="btn">Explore</a></div>
+        <div class="card"><h3>📚</h3><h3 data-i18n="books_title">Books</h3><p data-i18n="books_desc">Technical library and references.</p><a href="books/index.html" data-i18n="btn">Explore</a></div>
+        <div class="card"><h3>📝</h3><h3 data-i18n="articles_title">Articles</h3><p data-i18n="articles_desc">Engineering insights and news.</p><a href="articles/index.html" data-i18n="btn">Explore</a></div>
+        <div class="card"><h3>📞</h3><h3 data-i18n="contact_title">Contact</h3><p data-i18n="contact_desc">Get in touch with Iskandar.</p><a href="contact.html" data-i18n="btn">Explore</a></div>
+    </section>
+
+    <footer><p data-i18n="footer">© 2026 Iskandar Hub - All Rights Reserved</p></footer>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(err => console.log('Speed Engine Error', err));
+        }
+
+        const translations = {
+            "en": { "title": "Iskandar Hub", "desc": "Your Digital Gateway for Engineering & Technical Solutions.", "apps_title": "Apps", "apps_desc": "Professional engineering tools.", "books_title": "Books", "books_desc": "Technical library and references.", "articles_title": "Articles", "articles_desc": "Engineering insights and news.", "contact_title": "Contact", "contact_desc": "Get in touch with Iskandar.", "btn": "Explore", "footer": "© 2026 Iskandar Hub - All Rights Reserved" },
+            "ar": { "title": "منصة إسكندر", "desc": "بوابتك الرقمية للحلول الهندسية والتقنية.", "apps_title": "التطبيقات", "apps_desc": "أدوات هندسية احترافية.", "books_title": "الكتب", "books_desc": "مكتبة ومراجع تقنية.", "articles_title": "المقالات", "articles_desc": "رؤى وأخبار هندسية.", "contact_title": "اتصل بنا", "contact_desc": "تواصل مع إسكندر.", "btn": "استكشف", "footer": "© 2026 منصة إسكندر - جميع الحقوق محفوظة" }
+        };
+
+        function setLang(lang) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+            localStorage.setItem('lang', lang);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = translations[lang][key];
+            });
+        }
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('dark', document.body.classList.contains('dark-mode'));
+        }
+
+        window.onload = () => {
+            if (localStorage.getItem('lang')) setLang(localStorage.getItem('lang'));
+            if (localStorage.getItem('dark') === 'true') document.body.classList.add('dark-mode');
+        };
+    </script>
 </body>
 </html>
+
